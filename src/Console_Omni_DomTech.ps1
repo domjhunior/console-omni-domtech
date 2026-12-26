@@ -1,9 +1,9 @@
 #Requires -Version 5.1
 <#
-Console Omni DomTech 7.1.5
+Console Omni DomTech 7.1.6
 Central de diagnóstico, pós-formatação e manutenção de bancada.
 Autor da ferramenta original: Dom / DomTech.
-Revisão 7.1.5: segurança operacional, logs, validações e acabamento.
+Revisão 7.1.6: segurança operacional, logs, validações e acabamento.
 #>
 [CmdletBinding()]
 param(
@@ -13,7 +13,7 @@ param(
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Continue'
 $ProgressPreference = 'SilentlyContinue'
-$script:Version = '7.1.5'
+$script:Version = '7.1.6'
 $script:AppName = 'Console Omni DomTech'
 $script:Company = 'DomTech Soluções Tecnológicas'
 $script:Phone = '(11) 95068-3066'
@@ -1203,6 +1203,32 @@ function Invoke-WingetAsUser {
 
 function Get-WingetUpgradeIds {
     param([object[]]$Output)
+    $ids = @()
+    $seen = @{}
+    $afterSeparator = $false
+    foreach ($line in $Output) {
+        $text = [string]$line
+        if ($text -match '^-{5,}') { $afterSeparator = $true; continue }
+        if (-not $afterSeparator) { continue }
+        if ($text -match '\s([A-Za-z0-9][A-Za-z0-9._-]*\.[A-Za-z0-9][A-Za-z0-9._-]*)\s') {
+            $id = $matches[1]
+            if (-not $seen.ContainsKey($id)) {
+                $seen[$id] = $true
+                $ids += $id
+            }
+        }
+    }
+    return $ids
+}
+
+function Invoke-WingetUpgrade {
+    Write-Section 'ATUALIZAÇÕES DE APLICATIVOS (WINGET)'
+    if (-not (Assert-WingetAndInternet)) { return }
+    Write-Color '  Consultando atualizações disponíveis...' Cyan
+    $output = @(& winget.exe upgrade --accept-source-agreements 2>&1)
+    $code = $LASTEXITCODE
+    $output | ForEach-Object { Write-Host $_ }
+    Write-Log "Consulta winget upgrade terminou com código $code." 'INFO'
     $ids = @(Get-WingetUpgradeIds -Output $output)
     if ($ids.Count -eq 0) {
         Write-Color '  Nenhuma atualização identificada para instalar.' Green

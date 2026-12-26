@@ -14,7 +14,7 @@ import (
 //go:embed Console_Omni_DomTech.ps1
 var script []byte
 
-const version = "7.1.5"
+const version = "7.1.6"
 
 func scriptPath() (string, error) {
 	sum := sha256.Sum256(script)

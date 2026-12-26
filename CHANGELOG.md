@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.1.6 — 26/12/2026
+
+- Corrige a opção 12 do Winget, que chamava uma função inexistente por fusão incorreta entre a consulta e a atualização.
+
 ## 7.1.5 — 26/12/2026
 
 - SFC lê a saída em Unicode e mostra o resultado interpretado da verificação de integridade.

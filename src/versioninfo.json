@@ -9,13 +9,13 @@
       "Build": 0,
       "Major": 7,
       "Minor": 1,
-      "Patch": 5
+      "Patch": 6
     },
     "ProductVersion": {
       "Build": 0,
       "Major": 7,
       "Minor": 1,
-      "Patch": 5
+      "Patch": 6
     }
   },
   "IconPath": "../assets/domtech.ico",
@@ -24,12 +24,12 @@
     "Comments": "Central de diagnóstico, pós-formatação e suporte técnico",
     "CompanyName": "DomTech Soluções Tecnológicas",
     "FileDescription": "Console Omni DomTech",
-    "FileVersion": "7.1.5.0",
+    "FileVersion": "7.1.6.0",
     "InternalName": "Console_Omni_DomTech",
     "LegalCopyright": "DomTech Soluções Tecnológicas",
     "OriginalFilename": "Console_Omni_DomTech.exe",
     "ProductName": "Console Omni DomTech",
-    "ProductVersion": "7.1.5.0"
+    "ProductVersion": "7.1.6.0"
   },
   "VarFileInfo": {
     "Translation": {
