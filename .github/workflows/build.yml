@@ -1,0 +1,52 @@
+name: Build Windows x64
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: src/go.mod
+          cache: false
+
+      - name: Install goversioninfo
+        shell: pwsh
+        run: go install github.com/josephspurrier/goversioninfo/cmd/goversioninfo@latest
+
+      - name: Generate Windows resources
+        shell: pwsh
+        working-directory: src
+        run: |
+          $goversioninfo = Join-Path (go env GOPATH) 'bin\goversioninfo.exe'
+          & $goversioninfo -64 -o resource_windows_amd64.syso versioninfo.json
+
+      - name: Build executable
+        shell: pwsh
+        working-directory: src
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: '0'
+        run: |
+          New-Item -ItemType Directory -Force ..\dist | Out-Null
+          go build -trimpath -ldflags='-s -w' -o ..\dist\Console_Omni_DomTech.exe .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Console_Omni_DomTech-windows-x64
+          path: dist/Console_Omni_DomTech.exe
+          if-no-files-found: error
